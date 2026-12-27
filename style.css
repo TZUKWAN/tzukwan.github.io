@@ -27,7 +27,7 @@ a:focus-visible { outline: 2px solid var(--wine); outline-offset: 4px }
   margin-left: .38em; color: var(--wine); border: solid currentColor; border-width: 1px 1px 0 0;
   background: linear-gradient(to bottom right, transparent calc(50% - .7px), currentColor calc(50% - .45px), currentColor calc(50% + .45px), transparent calc(50% + .7px));
 }
-header, nav, footer, .identity, .project-name, .grant { display: flex; align-items: center; justify-content: space-between }
+header, nav, footer, .identity, .grant { display: flex; align-items: center; justify-content: space-between }
 header { min-height: 87px; border-bottom: 1px solid var(--rule) }
 .brand { display: flex; align-items: center }
 nav { gap: clamp(24px, 3vw, 40px); font-size: 14px; color: var(--text) }
@@ -52,17 +52,15 @@ section { border-top: 1px solid var(--rule); padding: 42px 0 48px; display: grid
 h2 { font-size: 26px; letter-spacing: -.035em; line-height: 1.2 }
 .label a { display: inline-block; margin-top: 16px }
 .small, .note { color: var(--muted); font-size: 13px; line-height: 1.6 }
-.project-name, .grant { align-items: baseline; gap: 12px 22px }
+.grant { align-items: baseline; gap: 12px 22px }
 .grant h3 span { display: inline-block }
-.project-name .small, .date, .person { white-space: nowrap }
+.date, .person { white-space: nowrap }
 h3 { font-size: 17px; letter-spacing: -.012em; font-weight: 600; line-height: 1.52 }
 article h3 { font-size: 19px }
-.also { font-size: .8em; margin-left: .32em; color: var(--muted); font-weight: 400; letter-spacing: .055em; white-space: nowrap }
-article p { color: var(--text); font-size: 16px; line-height: 1.68; max-width: 710px; margin-top: 7px }
-article + article { margin-top: 25px; padding-top: 23px; border-top: 1px solid var(--hairline) }
-.tools { display: flex; gap: 10px 24px; flex-wrap: wrap; margin-top: 15px }
-.tools a { font-size: 14px; font-weight: 600; white-space: nowrap }
-.tools span { font-size: 13px; font-weight: 400; color: var(--muted); margin-left: .17em }
+.also { font-size: .8em; margin-left: .33em; color: var(--muted); font-weight: 400; letter-spacing: .02em; white-space: nowrap }
+article .out::after { font-size: .76em; vertical-align: .25em; margin-left: .55em }
+article p { color: var(--text); font-size: 16px; line-height: 1.68; max-width: 730px; margin-top: 4px }
+article + article { margin-top: 18px; padding-top: 17px; border-top: 1px solid var(--hairline) }
 .entries > ul > li + li { margin-top: 26px }
 .details, .original, .role, .date { color: var(--muted); font-size: 15px; line-height: 1.6 }
 .details, .original { margin-top: 4px }
@@ -80,14 +78,12 @@ footer > a { white-space: nowrap }
 :root:lang(zh) .summary { font-size: 20px; font-weight: 450; line-height: 1.92; max-width: 850px; letter-spacing: .018em }
 :root:lang(zh) h2 { font-size: 24px; font-weight: 540; line-height: 1.45; letter-spacing: .035em }
 :root:lang(zh) h3 { line-height: 1.75; letter-spacing: 0 }
-:root:lang(zh) .also { font-family: var(--serif); letter-spacing: 0; font-size: .89em }
+:root:lang(zh) .also:lang(en) { font-family: var(--serif); letter-spacing: 0; font-size: .89em }
 :root:lang(zh) article p { line-height: 1.85 }
-:root:lang(zh) .tools span { font-size: 13px }
 @media (max-width: 960px) {
   body { width: 89% }
   section { grid-template-columns: 23% 1fr }
   h2 { font-size: 23px }
-  .tools { display: grid; grid-template-columns: repeat(2, max-content); column-gap: 24px }
   #education li { grid-template-columns: 132px 1fr }
   .intro { padding-block: 52px 44px }
   .position { font-size: 15px }
@@ -102,7 +98,6 @@ footer > a { white-space: nowrap }
   .label { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 23px; padding: 0; gap: 12px }
   .label a { margin-top: 0 }
   h2 { font-size: 26px }
-  .tools { display: flex; gap: 8px 18px }
 }
 @media (max-width: 620px) {
   body { width: auto; margin-inline: 6% }
@@ -127,11 +122,8 @@ footer > a { white-space: nowrap }
   h3 { font-size: 16px }
   article h3 { font-size: 17px }
   article p { font-size: 15px }
-  article + article { margin-top: 21px; padding-top: 19px }
-  .project-name { flex-wrap: wrap; gap: 4px 10px }
-  .also { display: none }
+  article + article { margin-top: 18px; padding-top: 16px }
   .details, .role, .original, .date { font-size: 14px }
-  .tools { display: grid; grid-template-columns: max-content max-content; gap: 9px clamp(15px, 5vw, 28px) }
   .entries > ul > li + li { margin-top: 22px }
   .grant { flex-direction: column-reverse; gap: 3px }
   #grants .details .dot { display: none }
@@ -149,8 +141,6 @@ footer > a { white-space: nowrap }
   header { gap: 0 }
   .brand { display: none }
   address, address div { gap: 8px 12px }
-  .tools { column-gap: 12px }
-  .tools a, .tools span { font-size: 12px }
   .position { font-size: 14px }
   :root:lang(zh) .position .dot { display: block; font-size: 0 }
 }
